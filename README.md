@@ -39,7 +39,7 @@ pnpm add @rubixstudios/payload-media@payload-v3
 
 Register `mediaPlugin` in `payload.config.ts`. The plugin uses the same configuration options across both supported Payload versions.
 
-```typescript
+```tsx
 import { buildConfig } from 'payload'
 import { mediaPlugin } from '@rubixstudios/payload-media'
 
