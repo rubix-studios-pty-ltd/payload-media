@@ -54,7 +54,7 @@
     "build": "pnpm build:types && pnpm build:swc && pnpm build:assets",
     "build:swc": "swc ./src -d ./dist --config-file .swcrc --strip-leading-paths",
     "build:types": "tsc -p tsconfig.json",
-    "build:assets": "lightningcss --minify --output-file dist/views/analytics/styles.css src/views/analytics/styles.css",
+    "build:assets": "lightningcss --minify --output-file dist/components/search-drawer/style.css src/components/search-drawer/style.css",
     "clean": "rimraf -g {dist,*.tsbuildinfo} && pnpm exec biome check --write && pnpm biome migrate --write",
     "update": "pnpm self-update && pnpm update --latest && pnpm install && pnpm prune && pnpm dedupe && pnpm run clean",
     "release": "semantic-release"
