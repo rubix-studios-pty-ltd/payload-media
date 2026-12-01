@@ -1,5 +1,6 @@
 allowBuilds:
   "@swc/core": true
   esbuild: true
+  lightningcss-cli: true
   sharp: true
 minimumReleaseAge: 0
