@@ -70,13 +70,26 @@ export class Pixabay extends Provider {
       per_page: String(this.getFetchLimit()),
     })
 
-    if (filters?.category) params.set('category', filters.category)
-    if (filters?.order) params.set('order', filters.order)
+    if (filters?.category) {
+      params.set('category', filters.category)
+    }
+
+    if (filters?.order) {
+      params.set('order', filters.order)
+    }
 
     if (!isVideo) {
-      if (filters?.image_type) params.set('image_type', filters.image_type)
-      if (filters?.colors) params.set('colors', filters.colors)
-      if (filters?.orientation) params.set('orientation', filters.orientation)
+      if (filters?.image_type) {
+        params.set('image_type', filters.image_type)
+      }
+
+      if (filters?.colors) {
+        params.set('colors', filters.colors)
+      }
+
+      if (filters?.orientation) {
+        params.set('orientation', filters.orientation)
+      }
     }
 
     const endpoint = isVideo ? '/api/videos' : '/api'
@@ -112,6 +125,7 @@ export class Pixabay extends Provider {
         },
         attribution: {
           name: video.user || '',
+          sourceUrl: video.pageURL,
           link: `https://pixabay.com/users/${video.user}-${video.user_id}/`,
         },
         avatar: video.userImageURL,
@@ -120,23 +134,26 @@ export class Pixabay extends Provider {
   }
 
   override formatResults(data: PixabayResult[]): ProviderResult[] {
-    return data.map((image) => ({
-      id: image.id,
-      alt: '',
-      width: image.imageWidth,
-      height: image.imageHeight,
-      color: '#ccc',
-      likes: image.likes,
-      urls: {
-        view: image.webformatURL,
-        original: image.imageURL || image.largeImageURL,
-        download: image.imageURL || image.largeImageURL,
-      },
-      attribution: {
-        name: image.user,
-        link: `https://pixabay.com/users/${image.user}-${image.user_id}/`,
-      },
-      avatar: image.userImageURL,
-    }))
+    return data.map((image) => {
+      return {
+        id: image.id,
+        alt: '',
+        width: image.imageWidth,
+        height: image.imageHeight,
+        color: '#ccc',
+        likes: image.likes,
+        urls: {
+          view: image.webformatURL,
+          original: image.imageURL || image.largeImageURL,
+          download: image.imageURL || image.largeImageURL,
+        },
+        attribution: {
+          name: image.user,
+          sourceUrl: image.pageURL,
+          link: `https://pixabay.com/users/${image.user}-${image.user_id}/`,
+        },
+        avatar: image.userImageURL,
+      }
+    })
   }
 }

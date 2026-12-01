@@ -8,7 +8,7 @@ import { PlusIcon } from './plus.js'
 type Props = {
   data: ProviderResult
   baseClass: string
-  onSelect: (url: string, download?: string) => void
+  onSelect: (data: ProviderResult) => void
 }
 
 export const VideoCard = ({ data, baseClass, onSelect }: Props) => {
@@ -57,10 +57,18 @@ export const VideoCard = ({ data, baseClass, onSelect }: Props) => {
             <button
               aria-label={`${data.likes} likes`}
               className={`${baseClass}__likes`}
-              onBlur={() => setShow(false)}
-              onFocus={() => setShow(true)}
-              onMouseEnter={() => setShow(true)}
-              onMouseLeave={() => setShow(false)}
+              onBlur={() => {
+                setShow(false)
+              }}
+              onFocus={() => {
+                setShow(true)
+              }}
+              onMouseEnter={() => {
+                setShow(true)
+              }}
+              onMouseLeave={() => {
+                setShow(false)
+              }}
               type="button"
             >
               <HeartIcon />
@@ -74,7 +82,9 @@ export const VideoCard = ({ data, baseClass, onSelect }: Props) => {
           <button
             aria-label="Select video"
             className={`${baseClass}__add`}
-            onClick={() => onSelect(data.urls.original, data.urls.download)}
+            onClick={() => {
+              onSelect(data)
+            }}
             type="button"
           >
             <PlusIcon />

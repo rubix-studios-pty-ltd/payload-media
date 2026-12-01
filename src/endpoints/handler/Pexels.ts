@@ -17,7 +17,9 @@ export class Pexels extends Provider {
   }
 
   override getFetchHeaders(): Record<string, string> {
-    return { Authorization: this.getApiKey() }
+    return {
+      Authorization: this.getApiKey(),
+    }
   }
 
   override async getFeatured(filters?: PexelsFilters): Promise<unknown> {
@@ -53,9 +55,17 @@ export class Pexels extends Provider {
       per_page: String(this.getFetchLimit()),
     })
 
-    if (!isVideo && filters?.color) params.set('color', filters.color)
-    if (filters?.size) params.set('size', filters.size)
-    if (filters?.orientation) params.set('orientation', filters.orientation)
+    if (!isVideo && filters?.color) {
+      params.set('color', filters.color)
+    }
+
+    if (filters?.size) {
+      params.set('size', filters.size)
+    }
+
+    if (filters?.orientation) {
+      params.set('orientation', filters.orientation)
+    }
 
     const endpoint = isVideo ? '/videos/search' : '/v1/search'
     const data = await this.fetch('GET', `${endpoint}?${params.toString()}`)
@@ -74,8 +84,12 @@ export class Pexels extends Provider {
   formatVideoResults(data: PexelsVideo[]): ProviderResult[] {
     return data.map((video) => {
       const file =
-        video.video_files.find((file) => file.quality === 'hd' && file.file_type === 'video/mp4') ??
-        video.video_files.find((file) => file.file_type === 'video/mp4')
+        video.video_files.find((file) => {
+          return file.quality === 'hd' && file.file_type === 'video/mp4'
+        }) ??
+        video.video_files.find((file) => {
+          return file.file_type === 'video/mp4'
+        })
 
       return {
         id: String(video.id),
@@ -90,6 +104,7 @@ export class Pexels extends Provider {
         },
         attribution: {
           name: video.user?.name || '',
+          sourceUrl: video.url,
           link: video.user?.url || '',
         },
       }
@@ -97,21 +112,24 @@ export class Pexels extends Provider {
   }
 
   override formatResults(data: PexelsResult[]): ProviderResult[] {
-    return data.map((image) => ({
-      id: image.id,
-      alt: image.alt || '',
-      width: image.width,
-      height: image.height,
-      color: image.avg_color,
-      urls: {
-        view: image.src.medium,
-        original: image.src.original,
-        download: image.url,
-      },
-      attribution: {
-        name: image.photographer,
-        link: image.photographer_url,
-      },
-    }))
+    return data.map((image) => {
+      return {
+        id: image.id,
+        alt: image.alt || '',
+        width: image.width,
+        height: image.height,
+        color: image.avg_color,
+        urls: {
+          view: image.src.medium,
+          original: image.src.original,
+          download: image.url,
+        },
+        attribution: {
+          name: image.photographer,
+          sourceUrl: image.url,
+          link: image.photographer_url,
+        },
+      }
+    })
   }
 }

@@ -1,12 +1,11 @@
-import { Pexels } from '../endpoints/handler/Pexels.js'
-import { Pixabay } from '../endpoints/handler/Pixabay.js'
-import { Unsplash } from '../endpoints/handler/Unsplash.js'
+import { type OpenverseAuth } from '../lib/openverse/auth.js'
 import { type ProviderKeys } from '../types.js'
+import { getProvider } from './getProvider.js'
 
-export const getProviders = (providerKeys?: ProviderKeys) => {
-  return [
-    new Unsplash(() => providerKeys?.unsplash),
-    new Pexels(() => providerKeys?.pexels),
-    new Pixabay(() => providerKeys?.pixabay),
-  ].filter((provider) => provider.isConfigured)
+export const getProviders = (keys: ProviderKeys, auth?: OpenverseAuth) => {
+  return ['unsplash', 'pexels', 'pixabay', 'openverse'].flatMap((key) => {
+    const provider = getProvider(key, keys, auth)
+
+    return provider?.isConfigured ? [provider] : []
+  })
 }

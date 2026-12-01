@@ -1,4 +1,4 @@
-import { type Access } from 'payload'
+import { type Access, type PayloadRequest } from 'payload'
 
 export type MediaType = 'image' | 'video'
 
@@ -15,7 +15,14 @@ export const MediaOptions: MediaOption[] = [
 export type ProviderConfig = {
   access?: Access
   disabled?: boolean
-  openverse?: string
+  openverse?: boolean | OpenverseConfig
+  collections?: string[]
+  attribution?: boolean
+  rateLimit?: (args: {
+    req: PayloadRequest
+    provider: ProviderKey
+    operation: ProviderOperation
+  }) => boolean | Promise<boolean>
   pexels?: string
   pixabay?: string
   unsplash?: string
@@ -23,12 +30,31 @@ export type ProviderConfig = {
 
 export type ProviderKeys = {
   unsplash?: string
-  openverse?: string
   pexels?: string
   pixabay?: string
 }
 
-type ProviderKey = 'unsplash' | 'pexels' | 'pixabay'
+export type ProviderKey = 'unsplash' | 'pexels' | 'pixabay' | 'openverse'
+
+export type ProviderOperation = 'featured' | 'search' | 'track-download' | 'connect'
+
+export type OpenverseConfig = {
+  clientId?: string
+  clientSecret?: string
+  encryptionSecret?: string
+}
+
+export type OpenverseStatus = 'anonymous' | 'registered' | 'configured' | 'registration-incomplete'
+
+export type OpenverseFilters = {
+  usage?: 'commercial' | 'modification' | 'commercial-modification'
+}
+
+export type MediaAttribution = ProviderResult['attribution'] & {
+  provider: ProviderKey
+  id: string
+  originalUrl: string
+}
 
 export type ProviderOption = {
   label: string
@@ -39,12 +65,19 @@ export type ProviderFilters =
   | { provider: 'unsplash'; options: UnsplashFilters }
   | { provider: 'pexels'; options: PexelsFilters }
   | { provider: 'pixabay'; options: PixabayFilters }
+  | { provider: 'openverse'; options: OpenverseFilters }
 
 export interface ProviderResult {
   alt: string
   attribution: {
     name: string
     link: string
+    sourceUrl?: string
+    license?: string
+    licenseVersion?: string
+    licenseUrl?: string
+    text?: string
+    source?: string
   }
   avatar?: string
   color: string
@@ -229,6 +262,7 @@ export interface PixabayResult {
   imageWidth: number
   largeImageURL: string
   likes: number
+  pageURL?: string
   user: string
   user_id: number
   userImageURL: string
@@ -305,6 +339,7 @@ export interface UnsplashResult {
   id: string
   likes?: number
   links: {
+    html?: string
     download: string
     download_location: string
   }
@@ -327,12 +362,16 @@ export interface UnsplashResult {
 }
 
 export interface OpenverseResult {
+  attribution?: string | null
   background_color?: string | null
   creator: string | null
   creator_url: string | null
   foreign_landing_url: string | null
   height: number
   id: string
+  license?: string
+  license_url?: string
+  license_version?: string
   source: string
   thumbnail: string
   title: string | null
