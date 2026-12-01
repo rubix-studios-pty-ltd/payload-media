@@ -8,6 +8,7 @@ const DOWNLOAD_PATH = /^\/photos\/[a-zA-Z0-9_-]+\/download$/
 export class InvalidError extends Error {
   constructor() {
     super('Invalid Unsplash download URL')
+
     this.name = 'InvalidDownloadUrlError'
   }
 }
@@ -22,7 +23,9 @@ export class Unsplash extends Provider {
   }
 
   override getFetchHeaders(): Record<string, string> {
-    return { Authorization: `Client-ID ${this.getApiKey()}` }
+    return {
+      Authorization: `Client-ID ${this.getApiKey()}`,
+    }
   }
 
   override async getFeatured(filters?: UnsplashFilters): Promise<unknown> {
@@ -32,8 +35,13 @@ export class Unsplash extends Provider {
         query: 'featured',
       })
 
-      if (filters?.color) params.set('color', filters.color)
-      if (filters?.orientation) params.set('orientation', filters.orientation)
+      if (filters?.color) {
+        params.set('color', filters.color)
+      }
+
+      if (filters?.orientation) {
+        params.set('orientation', filters.orientation)
+      }
 
       const data = await this.fetch('GET', `/search/photos?${params.toString()}`)
 
@@ -67,8 +75,13 @@ export class Unsplash extends Provider {
       query,
     })
 
-    if (filters?.color) params.set('color', filters.color)
-    if (filters?.orientation) params.set('orientation', filters.orientation)
+    if (filters?.color) {
+      params.set('color', filters.color)
+    }
+
+    if (filters?.orientation) {
+      params.set('orientation', filters.orientation)
+    }
 
     const data = (await this.fetch('GET', `/search/photos?${params.toString()}`)) as {
       results: UnsplashResult[]
@@ -106,24 +119,27 @@ export class Unsplash extends Provider {
   }
 
   override formatResults(data: UnsplashResult[]): ProviderResult[] {
-    return data.map((image) => ({
-      id: image.id,
-      alt: image.alt_description || '',
-      width: image.width,
-      height: image.height,
-      color: image.color,
-      likes: image.likes,
-      avatar: image.user?.profile_image?.medium ?? undefined,
-      urls: {
-        view: image.urls?.thumb,
-        original: image.urls?.full,
-        download: `${image.links?.download}?${UTMParams}`,
-        downloadLocation: image.links.download_location,
-      },
-      attribution: {
-        name: image.user?.name,
-        link: `${image.user?.links?.html}?${UTMParams}`,
-      },
-    }))
+    return data.map((image) => {
+      return {
+        id: image.id,
+        alt: image.alt_description || '',
+        width: image.width,
+        height: image.height,
+        color: image.color,
+        likes: image.likes,
+        avatar: image.user?.profile_image?.medium ?? undefined,
+        urls: {
+          view: image.urls?.thumb,
+          original: image.urls?.full,
+          download: `${image.links?.download}?${UTMParams}`,
+          downloadLocation: image.links.download_location,
+        },
+        attribution: {
+          name: image.user?.name,
+          sourceUrl: image.links?.html,
+          link: `${image.user?.links?.html}?${UTMParams}`,
+        },
+      }
+    })
   }
 }

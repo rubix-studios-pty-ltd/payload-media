@@ -3,11 +3,12 @@ import { LinkIcon, Tooltip } from '@payloadcms/ui'
 
 import { type ProviderResult } from '../../../types.js'
 import { HeartIcon } from './heart.js'
+import { UserIcon } from './user.js'
 
 type Props = {
   data: ProviderResult
   baseClass: string
-  onSelect: (url: string, download?: string) => void
+  onSelect: (data: ProviderResult) => void
 }
 
 export const ImageCard = ({ data, baseClass, onSelect }: Props) => {
@@ -17,11 +18,18 @@ export const ImageCard = ({ data, baseClass, onSelect }: Props) => {
     <div className={`${baseClass}__card`}>
       <button
         className={`${baseClass}__button`}
-        onClick={() => onSelect(data.urls.original, data.urls?.downloadLocation)}
+        onClick={() => onSelect(data)}
         style={{ backgroundColor: data.color }}
         type="button"
       >
-        <img alt={data.alt} height={data.height} src={data.urls.view} width={data.width} />
+        <img
+          alt={data.alt}
+          height={data.height || undefined}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          src={data.urls.view}
+          width={data.width || undefined}
+        />
       </button>
 
       <div className={`${baseClass}__topOverlay`}>
@@ -71,7 +79,9 @@ export const ImageCard = ({ data, baseClass, onSelect }: Props) => {
               width={24}
             />
           ) : (
-            <div aria-hidden className={`${baseClass}__avatarFallback`} />
+            <span className={`${baseClass}__avatarFallback`}>
+              <UserIcon height={16} width={16} />
+            </span>
           )}
 
           {data.attribution.name}

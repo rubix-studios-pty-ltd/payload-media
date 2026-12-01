@@ -240,11 +240,16 @@ img.search-media__avatar {
 }
 
 .search-media__avatarFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   margin-right: 10px;
   border-radius: 100%;
   background: rgba(255 255 255 / 25%);
+  color: #fff;
 }
 
 .search-media__attribution {
@@ -253,7 +258,7 @@ img.search-media__avatar {
   white-space: nowrap;
   text-overflow: ellipsis;
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -323,4 +328,13 @@ img.search-media__avatar {
     flex: none;
     width: 100%;
   }
+}
+
+.search-media__connection {
+  line-height: 1.5em;
+  padding: 1rem 0rem;
+}
+
+.search-media__connection p {
+  margin: 0.25rem 0;
 }

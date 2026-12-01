@@ -20,24 +20,29 @@ export class CacheManager {
     const key = this.getVersionedKey(query)
     const stored = localStorage.getItem(key)
 
-    if (!stored) return null
+    if (!stored) {
+      return null
+    }
 
     try {
       const item = JSON.parse(stored) as CacheItem
 
       if (!item || typeof item !== 'object' || !('value' in item)) {
         localStorage.removeItem(key)
+
         return null
       }
 
       if (item.expiry && Date.now() > item.expiry) {
         localStorage.removeItem(key)
+
         return null
       }
 
       return item.value
     } catch {
       localStorage.removeItem(key)
+
       return null
     }
   }

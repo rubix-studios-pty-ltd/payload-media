@@ -15,50 +15,60 @@ type Props = {
 }
 
 export const UnsplashFilters = ({ filters, setFilters, baseClass }: Props) => {
-  if (filters.provider !== 'unsplash') return null
+  if (filters.provider !== 'unsplash') {
+    return null
+  }
 
   return (
     <div className={`${baseClass}__filters`}>
       <Select
         isClearable
         isSearchable={false}
-        onChange={(opt) =>
-          setFilters((prev) =>
-            prev?.provider === 'unsplash'
-              ? {
-                  ...prev,
-                  options: {
-                    ...prev.options,
-                    color: (opt as ProviderOption | null)?.value,
-                  },
-                }
-              : prev
-          )
-        }
+        onChange={(opt) => {
+          setFilters((prev) => {
+            if (prev?.provider !== 'unsplash') {
+              return prev
+            }
+
+            return {
+              ...prev,
+              options: {
+                ...prev.options,
+                color: (opt as ProviderOption | null)?.value,
+              },
+            }
+          })
+        }}
         options={UnsplashColours}
         placeholder="Colour"
-        value={UnsplashColours.find((option) => option.value === filters.options.color)}
+        value={UnsplashColours.find((option) => {
+          return option.value === filters.options.color
+        })}
       />
 
       <Select
         isClearable
         isSearchable={false}
-        onChange={(opt) =>
-          setFilters((prev) =>
-            prev?.provider === 'unsplash'
-              ? {
-                  ...prev,
-                  options: {
-                    ...prev.options,
-                    orientation: (opt as ProviderOption | null)?.value,
-                  },
-                }
-              : prev
-          )
-        }
+        onChange={(opt) => {
+          setFilters((prev) => {
+            if (prev?.provider !== 'unsplash') {
+              return prev
+            }
+
+            return {
+              ...prev,
+              options: {
+                ...prev.options,
+                orientation: (opt as ProviderOption | null)?.value,
+              },
+            }
+          })
+        }}
         options={UnsplashOrientation}
         placeholder="Orientation"
-        value={UnsplashOrientation.find((option) => option.value === filters.options.orientation)}
+        value={UnsplashOrientation.find((option) => {
+          return option.value === filters.options.orientation
+        })}
       />
     </div>
   )
