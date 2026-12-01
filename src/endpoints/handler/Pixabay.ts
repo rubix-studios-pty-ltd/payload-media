@@ -24,7 +24,7 @@ export class Pixabay extends Provider {
     if (filters?.media === 'video') {
       const data = await this.fetch(
         'GET',
-        `/api/videos?key=${this.getApiKey()}&per_page=${this.getFetchLimit()}`
+        `/api/videos/?key=${this.getApiKey()}&per_page=${this.getFetchLimit()}`
       )
 
       return {
@@ -46,7 +46,7 @@ export class Pixabay extends Provider {
 
     const data = await this.fetch(
       'GET',
-      `/api?key=${this.getApiKey()}&per_page=${this.getFetchLimit()}`
+      `/api/?key=${this.getApiKey()}&per_page=${this.getFetchLimit()}`
     )
 
     return {
@@ -92,7 +92,7 @@ export class Pixabay extends Provider {
       }
     }
 
-    const endpoint = isVideo ? '/api/videos' : '/api'
+    const endpoint = isVideo ? '/api/videos/' : '/api/'
     const data = await this.fetch('GET', `${endpoint}?${params.toString()}`)
 
     const totalHits = (data as { totalHits: number }).totalHits
