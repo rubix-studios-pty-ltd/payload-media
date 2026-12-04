@@ -60,7 +60,7 @@
     "release": "semantic-release"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@payloadcms/ui": "^4.0.0-internal.ff27d6e",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
@@ -94,5 +94,5 @@
       }
     }
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.26.0"
 }
