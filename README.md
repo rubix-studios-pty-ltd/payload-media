@@ -119,18 +119,18 @@ Media availability, licensing, attribution, and permitted uses depend on the sou
 
 Rubix Studios, its developers, and contributors bear no responsibility for how imported media is used.
 
-## Support
-
-For support or enquiries, contact [Rubix Studios](https://rubixstudios.com.au) or [rubixvi on LinkedIn](https://www.linkedin.com/in/rubixvi/). You can also [open an issue on GitHub](https://github.com/rubix-studios-pty-ltd/payload-media/issues).
-
 ## License
 
-Distributed under the [MIT License](LICENSE).
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Support
+
+For support or inquiries:
+
+- LinkedIn: [rubixvi](https://www.linkedin.com/in/rubixvi/)
+- Website: [Rubix Studios](https://rubixstudios.com.au)
 
 ## Author
 
-[Rubix Studios](https://rubixstudios.com.au)
-
-## Acknowledgments
-
-This project is an independent implementation derived from [PayloadBites' Image Search](https://github.com/rilrom/payload-bites/tree/main/packages/image-search) by [Riley Langbein](https://github.com/rilrom), extended with provider-specific filters, video support, and Windows compatibility improvements.
+Rubix Studios  
+[https://rubixstudios.com.au](https://rubixstudios.com.au)

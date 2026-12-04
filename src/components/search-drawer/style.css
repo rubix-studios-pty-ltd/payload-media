@@ -32,14 +32,14 @@
   padding: 0 1rem;
 }
 
-.search-media__options {
-  min-width: 140px;
-}
-
-.search-media__fields .search-media__mediaToggle,
-.search-media__fields .search-media__options {
+.search-media__fields .search-media__mediaToggle {
   flex: 0 0 160px;
   min-width: 0;
+}
+
+.search-media__fields .search-media__options {
+  flex: 0 0 120px;
+  min-width: 120px;
 }
 
 .search-media__fields .rs__indicators {
