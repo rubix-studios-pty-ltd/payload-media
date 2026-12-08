@@ -71,7 +71,7 @@
     "lightningcss-cli": "^1.33.0",
     "payload": "^4.0.0-internal.ff27d6e",
     "rimraf": "^6.1.4",
-    "semantic-release": "^26.0.1",
+    "semantic-release": "^26.0.2",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
