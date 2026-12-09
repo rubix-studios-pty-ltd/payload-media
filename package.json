@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@payloadcms/ui": "^4.0.0-internal.ff27d6e",
+    "@payloadcms/ui": "^4.0.0-beta.13",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
     "@swc/cli": "^0.8.2",
@@ -75,7 +75,7 @@
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
-    "payload": "^4.0.0-beta.12"
+    "payload": "^4.0.0-beta.13"
   },
   "engines": {
     "node": ">=24.22.3 <25 || >=26.13.1",
@@ -94,5 +94,5 @@
       }
     }
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.28.0"
 }
