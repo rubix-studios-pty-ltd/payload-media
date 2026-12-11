@@ -189,7 +189,7 @@ importers:
         specifier: ^2.6.10
         version: 2.6.10
       '@payloadcms/ui':
-        specifier: ^4.0.0-beta.13
+        specifier: ^4.0.0-beta.14
         version: 4.0.0-internal.ff27d6e(@types/react@19.3.3)(monaco-editor@0.58.0)(payload@4.0.0-internal.ff27d6e(graphql@16.15.0)(supports-color@7.2.0)(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.0.2)
       '@semantic-release/changelog':
         specifier: ^7.0.0
