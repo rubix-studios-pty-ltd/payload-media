@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "@payloadcms/ui": "^4.0.0-beta.14",
+    "@payloadcms/ui": "^4.0.0-beta.15",
     "@semantic-release/changelog": "^8.0.0",
     "@semantic-release/git": "^12.0.0",
     "@swc/cli": "^0.8.2",
@@ -75,7 +75,7 @@
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
-    "payload": "^4.0.0-beta.14"
+    "payload": "^4.0.0-beta.15"
   },
   "engines": {
     "node": ">=24.24.0 <25 || >=26.15.0",
