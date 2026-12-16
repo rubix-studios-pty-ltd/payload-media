@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
-* **deps:** update dependencies ([19870fa](https://github.com/rubix-studios-pty-ltd/payload-media/commit/19870fac5907e31392a5eeb9ce12ff0a567a0377))
+- **deps:** update dependencies ([19870fa](https://github.com/rubix-studios-pty-ltd/payload-media/commit/19870fac5907e31392a5eeb9ce12ff0a567a0377))
 
 ## [1.3.7](https://github.com/rubix-studios-pty-ltd/payload-media/compare/v1.3.6...v1.3.7) (2026-11-24)
 
