@@ -47,9 +47,7 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "scripts": {
     "build": "pnpm build:types && pnpm build:swc && pnpm build:assets",
     "build:swc": "swc ./src -d ./dist --config-file .swcrc --strip-leading-paths",
@@ -72,13 +70,13 @@
     "payload": "^3.97.0",
     "rimraf": "^6.1.5",
     "semantic-release": "^26.0.2",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "peerDependencies": {
     "payload": "^3.97.0"
   },
   "engines": {
-    "node": ">=24.22.3 <25 || >=26.13.1",
+    "node": ">=24.22.3 <25 || >=26.15.1",
     "pnpm": ">=10"
   },
   "publishConfig": {

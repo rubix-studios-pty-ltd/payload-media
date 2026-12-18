@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
-* **payload:** security update ([40cbd59](https://github.com/rubix-studios-pty-ltd/payload-media/commit/40cbd595fa5573f9329fbde468854a6a30f4c938))
+- **payload:** security update ([40cbd59](https://github.com/rubix-studios-pty-ltd/payload-media/commit/40cbd595fa5573f9329fbde468854a6a30f4c938))
 
 ## [1.3.8](https://github.com/rubix-studios-pty-ltd/payload-media/compare/v1.3.7...v1.3.8) (2026-12-09)
 
