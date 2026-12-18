@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.10](https://github.com/rubix-studios-pty-ltd/payload-media/compare/v1.3.9...v1.3.10) (2026-12-18)
+
+### Bug Fixes
+
+* **node:** update node security ([a64c8b7](https://github.com/rubix-studios-pty-ltd/payload-media/commit/a64c8b7b95d191918f3d3d01c393e2dfbfa52c36))
+
 ## [1.3.9](https://github.com/rubix-studios-pty-ltd/payload-media/compare/v1.3.8...v1.3.9) (2026-12-16)
 
 ### Bug Fixes
