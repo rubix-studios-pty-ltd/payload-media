@@ -67,7 +67,7 @@
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.31",
     "@types/react": "^19.3.4",
-    "conventional-changelog-conventionalcommits": "^10.4.1",
+    "conventional-changelog-conventionalcommits": "^10.4.2",
     "lightningcss-cli": "^1.33.0",
     "payload": "^4.0.0-internal.ff27d6e",
     "rimraf": "^6.1.5",
